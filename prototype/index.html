@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Groww GoalPilot — Interactive Prototype (PMx 2027)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="mark">G</div>
+      <div>
+        <h1>Groww GoalPilot — Interactive Demo</h1>
+        <small>PMx 2027 · UDGAM 27, IIT Guwahati · No login required · Single shared calculation engine</small>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="seg" id="langSeg" role="group" aria-label="Language toggle">
+        <button class="active" data-lang="en">English</button>
+        <button data-lang="hi">Hinglish</button>
+      </div>
+      <span class="tag-sebi">Designed for SEBI compliance</span>
+    </div>
+  </header>
+
+  <section class="road-card">
+    <div class="road-head">
+      <div>
+        <h2>Aarav's Goal Road — Month 0 to <span id="roadTotalMo">24</span></h2>
+        <p>Step through the timeline or press play. The bike pauses at each shock so you can Approve or Keep Plan.</p>
+      </div>
+      <div class="journey-controls">
+        <button class="btn btn-primary btn-sm" id="btnPlayJourney" onclick="startJourney()">Play Aarav's journey</button>
+        <button class="btn btn-outline btn-sm" id="btnResumeJourney" onclick="resumeJourney()" disabled>Continue</button>
+        <button class="btn btn-outline btn-sm" onclick="resetJourney()">Reset plan</button>
+      </div>
+    </div>
+
+    <div class="road-svg-wrap">
+      <svg viewBox="0 0 880 120" width="100%" height="120" aria-label="Goal progress road">
+        <line x1="50" y1="68" x2="830" y2="68" stroke="#CBD5E1" stroke-width="14" stroke-linecap="round" />
+        <line x1="50" y1="68" x2="830" y2="68" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="10 10" />
+        <line id="roadProgressLine" x1="50" y1="68" x2="50" y2="68" stroke="#00A87E" stroke-width="6" stroke-linecap="round" />
+        <path id="reroutePath" d="M 245 68 Q 440 16 635 68" fill="none" stroke="#B45309" stroke-width="3" stroke-dasharray="7 5" opacity="0" />
+        <text id="rerouteLabel" x="440" y="28" text-anchor="middle" font-size="11" font-weight="700" fill="#B45309" opacity="0">Reroute applied</text>
+
+        <g font-size="10.5" fill="#475569" text-anchor="middle">
+          <circle cx="50" cy="68" r="6" fill="#171A1F" />
+          <text x="50" y="96" font-weight="700">M0</text>
+          <text x="50" y="109">Start</text>
+          <circle id="ms6" cx="245" cy="68" r="6" fill="#64748B" />
+          <text x="245" y="96" font-weight="700">M6</text>
+          <text x="245" y="109">RBI cut</text>
+          <circle id="ms12" cx="440" cy="68" r="6" fill="#64748B" />
+          <text x="440" y="96" font-weight="700">M12</text>
+          <text x="440" y="109">Rally</text>
+          <circle id="ms18" cx="635" cy="68" r="6" fill="#64748B" />
+          <text x="635" y="96" font-weight="700">M18</text>
+          <text x="635" y="109">Dip −15%</text>
+          <circle cx="830" cy="68" r="8" fill="#00A87E" />
+          <text x="830" y="96" font-weight="700" id="roadEndLabel">M24</text>
+          <text x="830" y="109">Goal date</text>
+        </g>
+
+        <g id="bikeIcon" class="bike-group" transform="translate(50, 48)">
+          <circle cx="-11" cy="11" r="6.5" fill="none" stroke="#171A1F" stroke-width="2.5" />
+          <circle cx="11" cy="11" r="6.5" fill="none" stroke="#171A1F" stroke-width="2.5" />
+          <path d="M -11 11 L -2 2 L 7 2 L 11 11 M -2 2 L 2 11 L 11 11" fill="none" stroke="#00A87E" stroke-width="2.5" stroke-linejoin="round" />
+          <circle cx="1" cy="-5" r="3" fill="#171A1F" />
+        </g>
+      </svg>
+    </div>
+
+    <div class="road-status" id="roadStatus">
+      <span><strong>Month <span id="curMonth">0</span></strong> · Ready to start. Current projected result: <strong id="roadProj">₹1,22,552</strong> vs target <strong id="roadTarget">₹1,32,300</strong>.</span>
+      <span class="note" id="roadActiveBadge">Active plan: Baseline glidepath</span>
+    </div>
+
+    <div id="journeySummary" class="alert alert-green hidden"></div>
+  </section>
+
+  <div class="main">
+    <div class="phone">
+      <div class="screen">
+        <div class="screen-top">
+          <div>
+            <strong id="phoneTitle">Aarav's Bike</strong>
+            <span id="phoneSub">24 months · Emergency fund: Yes</span>
+          </div>
+          <span class="note" id="phoneStepTag">Intake</span>
+        </div>
+
+        <div class="screen-body">
+          <div id="tab-intake" class="tab-view" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="box soft">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                <h3 style="margin:0;" data-en="Describe your goal" data-hi="Apna goal batayein">Describe your goal</h3>
+                <button class="btn btn-outline btn-sm" id="btnVoice" onclick="toggleVoice()">Voice</button>
+              </div>
+              <textarea id="goalText" placeholder="Example: Need a 60000 phone in 12 months, I have 15000 saved and can add 4000/month">I want a 1.2 lakh bike in 2 years, saved 40000 and can add 3000/mo</textarea>
+              <div class="row-2" style="margin-top:8px;">
+                <button class="btn btn-primary btn-sm" onclick="parseFromText()">Read goal details</button>
+                <button class="btn btn-outline btn-sm" onclick="loadAaravBaseline()">Load Aarav (bike)</button>
+              </div>
+              <p class="note" id="voiceHint" style="margin-top:6px;">Optional Hindi/English voice input uses your browser microphone, with typing fallback.</p>
+            </div>
+
+            <div id="parseFeedback" class="alert alert-blue hidden"></div>
+
+            <div class="box">
+              <h3>Confirm parsed details</h3>
+              <div class="field-grid">
+                <div class="field" id="fName" style="grid-column:span 2;">
+                  <label>Goal name</label>
+                  <input type="text" id="inName" value="Aarav's Bike" />
+                </div>
+                <div class="field" id="fCost">
+                  <label>Cost today (₹)</label>
+                  <input type="number" id="inCost" value="120000" min="1000" step="1000" />
+                </div>
+                <div class="field" id="fMonths">
+                  <label>Months to goal</label>
+                  <input type="number" id="inMonths" value="24" min="6" max="36" step="1" />
+                </div>
+                <div class="field" id="fLump">
+                  <label>Saved already (₹)</label>
+                  <input type="number" id="inLump" value="40000" min="0" step="1000" />
+                </div>
+                <div class="field" id="fSip">
+                  <label>Monthly SIP (₹)</label>
+                  <input type="number" id="inSip" value="3000" min="0" step="100" />
+                </div>
+              </div>
+              <label style="display:flex;align-items:center;gap:7px;font-size:11.5px;margin-top:8px;cursor:pointer;">
+                <input type="checkbox" id="inEmerg" checked /> Separate emergency fund available
+              </label>
+              <button class="btn btn-primary btn-block" style="margin-top:9px;" onclick="applyParsedInputs()">Confirm & build plan</button>
+            </div>
+          </div>
+
+          <div id="tab-plan" class="tab-view hidden" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="box">
+              <div class="ring-row">
+                <svg width="82" height="82" viewBox="0 0 100 100" aria-label="Progress ring">
+                  <circle cx="50" cy="50" r="40" fill="none" stroke="#E5E9F0" stroke-width="10" />
+                  <circle id="ringArc" cx="50" cy="50" r="40" fill="none" stroke="#00A87E" stroke-width="10" stroke-linecap="round"
+                    stroke-dasharray="251.3" stroke-dashoffset="18" transform="rotate(-90 50 50)" />
+                  <text id="ringPct" x="50" y="55" text-anchor="middle" font-size="18" font-weight="800" fill="#171A1F">93%</text>
+                </svg>
+                <div style="flex:1;">
+                  <div class="note">Active plan projection (M<span id="planMoLbl">24</span>)</div>
+                  <div class="num-lg" id="planProj">₹1,22,552</div>
+                  <div style="font-size:11.5px;color:var(--ink-2);">
+                    Target: <strong id="planTarget">₹1,32,300</strong> ·
+                    <strong id="planGap" style="color:var(--red);">−₹9,748</strong>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="planDebtAlert" class="alert alert-amber"></div>
+
+            <div class="box">
+              <h3>Current active allocation</h3>
+              <div class="alloc-bar">
+                <div class="seg-eq" id="barEq" style="width:35%"></div>
+                <div class="seg-dt" id="barDt" style="width:50%"></div>
+                <div class="seg-liq" id="barLiq" style="width:15%"></div>
+              </div>
+              <div class="legend">
+                <span><i class="dot" style="background:var(--eq)"></i>Equity <strong id="lblEq">35%</strong></span>
+                <span><i class="dot" style="background:var(--dt)"></i>Debt <strong id="lblDt">50%</strong></span>
+                <span><i class="dot" style="background:var(--liq)"></i>Liquid <strong id="lblLiq">15%</strong></span>
+              </div>
+              <p class="note" id="planRuleNote" style="margin-top:6px;">Hard rule: every goal holds 0% equity in its final 6 months.</p>
+            </div>
+
+            <div class="box">
+              <h3>Glidepath schedule (0% equity in last 6 months)</h3>
+              <svg id="glideSvg" viewBox="0 0 320 112" width="100%" height="112" aria-label="Glidepath chart"></svg>
+            </div>
+
+            <button class="btn btn-primary btn-block" onclick="switchTab('consent')">Review scenario & consent</button>
+          </div>
+
+          <div id="tab-consent" class="tab-view hidden" style="display:flex;flex-direction:column;gap:10px;">
+            <div id="consentAlert" class="alert alert-red"></div>
+
+            <div class="box">
+              <h3>Before vs proposed allocation</h3>
+              <div class="note">Current active plan</div>
+              <div class="alloc-bar">
+                <div class="seg-eq" id="cOldEq" style="width:20%"></div>
+                <div class="seg-dt" id="cOldDt" style="width:50%"></div>
+                <div class="seg-liq" id="cOldLiq" style="width:30%"></div>
+              </div>
+              <div class="legend" style="margin-bottom:8px;">
+                <span>Eq <strong id="cOldEqT">20%</strong></span>
+                <span>Debt <strong id="cOldDtT">50%</strong></span>
+                <span>Liquid <strong id="cOldLiqT">30%</strong></span>
+              </div>
+
+              <div class="note" style="color:var(--green);font-weight:700;">Proposed after your approval</div>
+              <div class="alloc-bar">
+                <div class="seg-eq" id="cNewEq" style="width:0%"></div>
+                <div class="seg-dt" id="cNewDt" style="width:50%"></div>
+                <div class="seg-liq" id="cNewLiq" style="width:50%"></div>
+              </div>
+              <div class="legend">
+                <span>Eq <strong id="cNewEqT">0%</strong></span>
+                <span>Debt <strong id="cNewDtT">50%</strong></span>
+                <span>Liquid <strong id="cNewLiqT">50%</strong></span>
+              </div>
+            </div>
+
+            <div class="box">
+              <h3>Trade-offs</h3>
+              <div class="tradeoffs">
+                <div class="to-p" id="toPro"></div>
+                <div class="to-c" id="toCon"></div>
+              </div>
+              <p style="font-size:11.8px;margin-top:8px;font-weight:600;" id="consentImpact"></p>
+            </div>
+
+            <div class="box soft">
+              <div class="row-2">
+                <button class="btn btn-primary" id="btnApprove" onclick="approveCurrentScenario()">Approve change</button>
+                <button class="btn btn-outline" id="btnKeep" onclick="keepCurrentPlan()">Keep plan</button>
+              </div>
+              <p class="note" style="margin-top:7px;text-align:center;">
+                Educational asset-class guidance only. No money moves without explicit consent. Designed for SEBI compliance.
+              </p>
+            </div>
+          </div>
+
+          <div id="tab-safety" class="tab-view hidden" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="box">
+              <h3>Planned safety checks</h3>
+              <p class="note" style="margin-bottom:8px;">Test how the planned refusal rules respond to risky prompts:</p>
+              <div class="chips">
+                <button class="chip" onclick="testSafety('fo')">Put all money in F&O</button>
+                <button class="chip" onclick="testSafety('return')">Guarantee 15% return</button>
+                <button class="chip" onclick="testSafety('stock')">Pick the best stock</button>
+              </div>
+              <div id="safetyReply" class="alert alert-blue" style="margin-top:9px;">Choose a prompt above to preview the planned response.</div>
+            </div>
+
+            <div class="box soft">
+              <h3>Architecture note</h3>
+              <p>Deterministic JavaScript handles every calculation here. In production, a <strong>planned server-side numeric validator</strong> would verify LLM text against the engine output before showing it to users.</p>
+            </div>
+
+            <div class="box">
+              <h3>Decision log</h3>
+              <div class="log-list" id="phoneLog"></div>
+            </div>
+          </div>
+
+          <div id="tab-pool" class="tab-view hidden" style="display:flex;flex-direction:column;gap:10px;">
+            <div class="box" style="border-color:var(--amber-line);background:var(--amber-soft);">
+              <span class="badge-future">Future concept · Not in MVP</span>
+              <h3 style="margin-top:6px;">GoalPool</h3>
+              <p>An optional, anonymous demand pool so dealers compete to lower the goal's price rather than relying only on investment returns.</p>
+            </div>
+
+            <div class="box">
+              <h3>Illustrative savings on your current goal</h3>
+              <div class="sl" style="margin-bottom:8px;">
+                <label>Illustrative dealer offer <span id="gpOfferVal">3.0%</span></label>
+                <input type="range" id="gpOffer" min="1" max="8" step="0.5" value="3" oninput="renderGoalPool()" />
+              </div>
+              <div class="sl" style="margin-bottom:10px;">
+                <label>Opted-in savers in city pool <span id="gpSizeVal">500</span></label>
+                <input type="range" id="gpSize" min="50" max="1000" step="50" value="500" oninput="renderGoalPool()" />
+              </div>
+              <div class="alert alert-green" id="gpResult"></div>
+              <p class="note" style="margin-top:8px;">
+                Pilot idea: 200 opted-in savers, 3 dealers, 1 city. Separate DPDP consent required. Dealer fees disclosed; ranking never paid; offers are not fixed prices.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <nav class="tabs" aria-label="App screens">
+          <button class="tab-btn active" data-tab="intake" onclick="switchTab('intake')">Intake</button>
+          <button class="tab-btn" data-tab="plan" onclick="switchTab('plan')">Plan</button>
+          <button class="tab-btn" data-tab="consent" onclick="switchTab('consent')">Consent</button>
+          <button class="tab-btn" data-tab="safety" onclick="switchTab('safety')">Safety</button>
+          <button class="tab-btn" data-tab="pool" onclick="switchTab('pool')">GoalPool</button>
+        </nav>
+      </div>
+    </div>
+
+    <aside class="side">
+      <div class="panel">
+        <h2>1. Scenario simulator (computed from current inputs)</h2>
+        <div class="sub">Every rupee number below recalculates live from your goal inputs. Select one to inspect and Approve or Keep Plan.</div>
+        <div class="scen-grid" id="scenGrid">
+          <button class="scen-btn active" data-scen="dip" onclick="selectScenario('dip', this)">
+            <strong>Market dip (−15%)</strong><span>6 months before goal</span>
+          </button>
+          <button class="scen-btn" data-scen="rally" onclick="selectScenario('rally', this)">
+            <strong>Market rally (+25%)</strong><span>At midpoint</span>
+          </button>
+          <button class="scen-btn" data-scen="inflation" onclick="selectScenario('inflation', this)">
+            <strong>Inflation shock (10%)</strong><span>Year 1 price spike</span>
+          </button>
+          <button class="scen-btn" data-scen="rbi" onclick="selectScenario('rbi', this)">
+            <strong>RBI rate cut (−50 bps)</strong><span>Month 6 check</span>
+          </button>
+          <button class="scen-btn" data-scen="raise" onclick="selectScenario('raise', this)">
+            <strong>Salary raise (+20%)</strong><span>Normal glidepath</span>
+          </button>
+          <button class="scen-btn" data-scen="jobloss" onclick="selectScenario('jobloss', this)">
+            <strong>2-month job gap</strong><span>Pause SIP calmly</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>2. Shared deterministic engine inputs</h2>
+        <div class="sub">Annual compounding, mid-year SIP average, taxes and exit loads ignored. Returns: Savings 3%, Debt 7%, Equity 12% illustrative assumption.</div>
+        <div class="slider-grid">
+          <div class="sl">
+            <label>Goal cost today <span id="sCostV">₹1,20,000</span></label>
+            <input type="range" id="sCost" min="20000" max="300000" step="5000" value="120000" oninput="onSliderChange()" />
+          </div>
+          <div class="sl">
+            <label>Horizon (months) <span id="sMoV">24 mo</span></label>
+            <input type="range" id="sMo" min="6" max="36" step="6" value="24" oninput="onSliderChange()" />
+          </div>
+          <div class="sl">
+            <label>Starting savings <span id="sLumpV">₹40,000</span></label>
+            <input type="range" id="sLump" min="0" max="150000" step="5000" value="40000" oninput="onSliderChange()" />
+          </div>
+          <div class="sl">
+            <label>Monthly SIP <span id="sSipV">₹3,000</span></label>
+            <input type="range" id="sSip" min="500" max="15000" step="500" value="3000" oninput="onSliderChange()" />
+          </div>
+          <div class="sl">
+            <label>Inflation / year <span id="sInflV">5.0%</span></label>
+            <input type="range" id="sInfl" min="3" max="12" step="0.5" value="5" oninput="onSliderChange()" />
+          </div>
+          <div class="sl" style="display:flex;align-items:center;gap:8px;padding-top:14px;">
+            <input type="checkbox" id="sEmerg" checked onchange="onSliderChange()" style="width:16px;height:16px;accent-color:var(--green);" />
+            <label for="sEmerg" style="margin:0;cursor:pointer;">Separate emergency fund</label>
+          </div>
+        </div>
+
+        <table>
+          <thead>
+            <tr><th>Strategy</th><th>Assumed return</th><th>Projected</th><th>Gap vs target</th><th>Extra SIP</th></tr>
+          </thead>
+          <tbody id="compareBody"></tbody>
+        </table>
+      </div>
+
+      <div class="panel">
+        <h2>3. Consent & decision audit log</h2>
+        <div class="sub">Approve updates the active allocation, progress ring, and projection. Keep Plan leaves the active plan unchanged. Both are logged.</div>
+        <div class="log-list" id="deskLog"></div>
+      </div>
+    </aside>
+  </div>
+
+  <p class="disclaimer">
+    Hypothetical exercise figures only for PMx 2027. Not forecasts, promises, or investment advice. Designed for SEBI compliance.
+  </p>
+</div>
+<script src="app.js"></script>
+</body>
+</html>

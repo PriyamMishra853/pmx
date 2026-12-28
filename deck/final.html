@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Groww GoalPilot — PMx 2027 Competition Deck (12 + 5 Slides)</title>
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --green: #00A87E;
+    --green-soft: #E8F8F3;
+    --green-dark: #065F46;
+    --ink: #171A1F;
+    --ink-2: #3F4754;
+    --muted: #64748B;
+    --line: #DFE4EC;
+    --soft: #F6F7F9;
+    --red: #B91C1C;
+    --red-soft: #FDECEC;
+    --amber: #B45309;
+    --amber-soft: #FEF5E7;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+    background: #1F2937;
+    color: var(--ink);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .slide {
+    width: 1280px;
+    height: 720px;
+    background: #FFFFFF;
+    margin: 0 auto 20px;
+    padding: 32px 52px 48px;
+    position: relative;
+    overflow: hidden;
+    page-break-after: always;
+    break-after: page;
+    display: flex;
+    flex-direction: column;
+  }
+  @media print { body { background: #fff; } .slide { margin: 0; } }
+
+  .sec { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
+  .sec-l { display: flex; align-items: center; gap: 10px; }
+  .sec-bar { width: 30px; height: 4px; background: var(--green); border-radius: 2px; }
+  .sec-bar.appx { background: #334155; }
+  .sec-lbl { font-size: 10.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--green); }
+  .sec-lbl.appx { color: #334155; }
+  .sec-tag { font-size: 10.5px; font-weight: 600; color: var(--muted); }
+  h1.t {
+    font-size: 26px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.15;
+    color: var(--ink); margin-bottom: 14px;
+  }
+  .body { flex: 1; display: flex; flex-direction: column; gap: 14px; min-height: 0; }
+  .footer {
+    position: absolute; bottom: 0; left: 52px; right: 52px; height: 36px;
+    border-top: 1px solid var(--line);
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 9.8px; color: var(--muted);
+  }
+
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .g2w { display: grid; grid-template-columns: 1.16fr 0.84fr; gap: 20px; }
+  .g2r { display: grid; grid-template-columns: 0.84fr 1.16fr; gap: 20px; }
+  .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+
+  .big { border-left: 4px solid var(--green); padding-left: 14px; }
+  .big.dark { border-left-color: var(--ink); }
+  .big.red { border-left-color: var(--red); }
+  .big .n { font-size: 30px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; line-height: 1.05; }
+  .big .l { font-size: 11.2px; color: var(--ink-2); margin-top: 4px; line-height: 1.3; }
+
+  .box {
+    background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 13px 15px;
+  }
+  .box.green { background: var(--green-soft); border-color: #B7E8DA; }
+  .box.amber { background: var(--amber-soft); border-color: #F5D29A; }
+  .box.red { background: var(--red-soft); border-color: #F5B7B7; }
+  .box.white { background: #fff; }
+  .box h3 { font-size: 12.8px; font-weight: 800; margin-bottom: 6px; color: var(--ink); }
+  .box p, .box li { font-size: 11.8px; line-height: 1.44; color: var(--ink-2); }
+  .box ul { padding-left: 16px; display: flex; flex-direction: column; gap: 4px; }
+
+  .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .kpi {
+    background: var(--soft); border: 1px solid var(--line); border-radius: 10px; padding: 10px 13px;
+  }
+  .kpi.em { background: var(--green-soft); border-color: #B7E8DA; }
+  .kpi .kv { font-size: 20px; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .kpi .kl { font-size: 10.5px; color: var(--muted); margin-top: 2px; }
+
+  table {
+    width: 100%; border-collapse: collapse; font-size: 11.2px; background: #fff;
+    border: 1px solid var(--line);
+  }
+  th {
+    background: var(--ink); color: #fff; text-align: left; padding: 8px 10px;
+    font-size: 10.5px; font-weight: 700;
+  }
+  td {
+    padding: 7.5px 10px; border-bottom: 1px solid var(--line); vertical-align: top;
+    line-height: 1.35; color: var(--ink); font-variant-numeric: tabular-nums;
+  }
+  tr:nth-child(even) td { background: var(--soft); }
+  tr.hl td { background: var(--green-soft); font-weight: 700; }
+
+  .wf { background: var(--ink); border-radius: 20px; padding: 6px; display: flex; flex-direction: column; }
+  .wf-in {
+    background: #fff; border-radius: 15px; padding: 11px; flex: 1;
+    display: flex; flex-direction: column; gap: 7px; font-size: 10px; color: var(--ink);
+  }
+  .wf-top { display: flex; justify-content: space-between; font-size: 9px; font-weight: 700; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 4px; }
+  .wf-h { font-size: 11.5px; font-weight: 800; }
+  .wf-pill { display: inline-block; background: var(--green-soft); color: var(--green-dark); border: 1px solid #B7E8DA; padding: 3px 6px; border-radius: 999px; font-size: 8.8px; font-weight: 700; }
+  .wf-btn { text-align: center; padding: 6px; border-radius: 7px; font-size: 9.5px; font-weight: 700; }
+  .wf-btn.p { background: var(--green); color: #fff; }
+  .wf-btn.o { background: #fff; border: 1px solid var(--line); color: var(--ink); }
+  .abar { height: 9px; border-radius: 999px; overflow: hidden; display: flex; background: #E2E8F0; }
+  .a-eq { background: var(--ink); } .a-dt { background: var(--green); } .a-liq { background: #CBD5E1; }
+  .note { font-size: 10.5px; color: var(--muted); line-height: 1.38; }
+</style>
+</head>
+<body>
+
+<!-- ==================== SLIDE 1: COVER ==================== -->
+<section class="slide">
+  <div class="g2w" style="flex:1;align-items:center;">
+    <div style="display:flex;flex-direction:column;gap:18px;">
+      <div class="sec"><div class="sec-l"><div class="sec-bar"></div><span class="sec-lbl">PMx 2027 · UDGAM 27 · IIT Guwahati × Groww</span></div></div>
+      <h1 style="font-size:44px;font-weight:800;line-height:1.08;letter-spacing:-0.025em;">
+        Groww GoalPilot helps young earners reach short-term goals.
+      </h1>
+      <p style="font-size:16.5px;color:var(--ink-2);line-height:1.45;max-width:560px;">
+        A goal-first, asset-class allocation feature inside Groww — following Aarav, 23, Indore from his first salary to his ₹1,32,300 bike over 24 months.
+      </p>
+      <div class="kpi-strip" style="grid-template-columns:repeat(3,1fr);">
+        <div class="kpi em"><div class="kv">6–36 mo</div><div class="kl">Concrete life goals</div></div>
+        <div class="kpi"><div class="kv">2.0M</div><div class="kl">Year-1 SOM target</div></div>
+        <div class="kpi"><div class="kv">0% Eq</div><div class="kl">In final 6 months</div></div>
+      </div>
+      <p class="note">Round 1 submission · 28 December 2026 · 12 main slides + 5 appendix slides · Designed for SEBI compliance</p>
+    </div>
+    <div style="border-radius:16px;overflow:hidden;border:1px solid var(--line);height:470px;">
+      <img src="../assets/hero.jpg" alt="GoalPilot smartphone visual" style="width:100%;height:100%;object-fit:cover;display:block;" />
+    </div>
+  </div>
+  <div class="footer">
+    <span>Hypothetical exercise figures only. Not forecasts, promises, or investment advice.</span>
+    <span>1 / 12</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 2: USER PROBLEM & COHORT ==================== -->
+<section class="slide">
+  <div class="sec">
+    <div class="sec-l"><div class="sec-bar"></div><span class="sec-lbl">01 · User Problem & Cohort</span></div>
+    <span class="sec-tag">Young First-Time Earners (Ages 21–28, 0–3 Years Work)</span>
+  </div>
+  <h1 class="t">Aarav has 24 months to save for his bike, yet apps only sell funds.</h1>
+  <div class="body">
+    <div class="g2" style="flex:1;align-items:stretch;">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+          <div class="big">
+            <div class="n">₹1,32,300</div>
+            <div class="l">Bike target after 5%/yr inflation (₹1,20,000 today)</div>
+          </div>
+          <div class="big dark">
+            <div class="n">₹40,000</div>
+            <div class="l">Saved today, plus ₹3,000/mo (₹1,12,000 total principal)</div>
+          </div>
+        </div>
+        <div class="box white">
+          <h3>Cohort profile: Tier-2/3 salaried first-jobbers</h3>
+          <ul>
+            <li><strong>Income & habits:</strong> ₹25k–₹50k/mo; UPI-native; 84% of Groww's 22M transacting users live outside India's top 6 cities.</li>
+            <li><strong>Language & trust:</strong> 15% of GR-1 queries are regional and ~20% are voice; decisions are heavily shaped by friends and finfluencers.</li>
+            <li><strong>Concrete goals (6–36m):</strong> Bike, camera, laptop, certification, flat deposit, sibling's wedding — missing the date carries a real cost.</li>
+          </ul>
+        </div>
+        <div class="box red">
+          <h3>4 broken workarounds today</h3>
+          <p>Savings accounts (3% loses to inflation) · rigid FDs/RDs · equity SIPs copied from WhatsApp tips · static calculators and spreadsheets that never flag price drift or late-stage crashes.</p>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div style="border-radius:12px;overflow:hidden;border:1px solid var(--line);flex:1;">
+          <img src="../assets/persona.jpg" alt="Aarav planning his bike goal" style="width:100%;height:345px;object-fit:cover;display:block;" />
+        </div>
+        <div class="kpi-strip" style="grid-template-columns:1fr 1fr;">
+          <div class="kpi"><div class="kv">25.7 Cr</div><div class="kl">India demat accounts (Jun 2026)</div></div>
+          <div class="kpi em"><div class="kv">43%</div><div class="kl">All new India SIPs via Groww (FY26)</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>Source: PMx 2027 PS PDF p.2, p.5–6, p.12–15 (Groww FY26 & Q1 FY27 data). Hypothetical exercise figures.</span>
+    <span>2 / 12</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 3: PROBLEM TIMELINE ==================== -->
+<section class="slide">
+  <div class="sec">
+    <div class="sec-l"><div class="sec-bar"></div><span class="sec-lbl">02 · Use-Cases & Moments That Matter</span></div>
+    <span class="sec-tag">Where Short-Term Goal Plans Break</span>
+  </div>
+  <h1 class="t">Three moments decide whether Aarav reaches his goal on time.</h1>
+  <div class="body">
+    <div class="box white" style="padding:12px 16px;">
+      <svg viewBox="0 0 1140 165" width="100%" height="160">
+        <line x1="60" y1="86" x2="1080" y2="86" stroke="#CBD5E1" stroke-width="8" stroke-linecap="round"/>
+        <line x1="60" y1="86" x2="570" y2="86" stroke="#00A87E" stroke-width="8" stroke-linecap="round"/>
+        <circle cx="60" cy="86" r="9" fill="#171A1F"/><text x="60" y="64" text-anchor="middle" font-size="12" font-weight="800" fill="#171A1F">M0 · Start</text><text x="60" y="118" text-anchor="middle" font-size="11" fill="#475569">₹40k + ₹3k/mo</text>
+        <circle cx="315" cy="86" r="10" fill="#64748B"/><text x="315" y="118" text-anchor="middle" font-size="12" font-weight="800" fill="#64748B">M6 · RBI −50 bps</text><text x="315" y="54" text-anchor="middle" font-size="11" fill="#475569">Minor rate shift — act or ignore?</text>
+        <circle cx="570" cy="86" r="10" fill="#00A87E"/><text x="570" y="64" text-anchor="middle" font-size="12" font-weight="800" fill="#00A87E">M12 · Rally / Inflation</text><text x="570" y="118" text-anchor="middle" font-size="11" fill="#475569">Gains tempt greed; price drift hides gap</text>
+        <circle cx="825" cy="86" r="11" fill="#B91C1C"/><text x="825" y="118" text-anchor="middle" font-size="12" font-weight="800" fill="#B91C1C">M18 · Dip −15%</text><text x="825" y="54" text-anchor="middle" font-size="11" fill="#475569">6 months left — panic exit zone</text>
+        <circle cx="1080" cy="86" r="10" fill="#00A87E"/><text x="1080" y="64" text-anchor="middle" font-size="12" font-weight="800" fill="#00A87E">M24 · Goal Date</text><text x="1080" y="118" text-anchor="middle" font-size="11" fill="#475569">Target: ₹1,32,300</text>
+      </svg>
+    </div>
+    <div class="g3" style="flex:1;">
+      <div class="box red">
+        <h3>1. Market dip near deadline (Severe)</h3>
+        <p><strong>Frequency:</strong> Every market cycle.</p>
+        <p style="margin-top:6px;"><strong>Today:</strong> Equity falls 15–20% with 6 months left. WhatsApp panic triggers selling at the bottom or reckless F&O bets to "catch up."</p>
+      </div>
+      <div class="box amber">
+        <h3>2. Inflation / price drift (High)</h3>
+        <p><strong>Frequency:</strong> 1–2× per year.</p>
+        <p style="margin-top:6px;"><strong>Today:</strong> Bike or camera price rises 10% instead of 5%. Static SIP calculators miss it until month 22, forcing high-cost EMIs or delays.</p>
+      </div>
+      <div class="box green">
+        <h3>3. Early rally & tip noise (Medium-High)</h3>
+        <p><strong>Frequency:</strong> Monthly noise.</p>
+        <p style="margin-top:6px;"><strong>Today:</strong> +25% rally brings target close early. Friends say <em>"stay invested for upside,"</em> leaving gains exposed to a year-2 reversal.</p>
+      </div>
+    </div>
+    <div class="box">
+      <p><strong>Also handled:</strong> RBI repo cuts (knowing when to do nothing) and personal income shocks (+20% raise or 2-month job gap — detailed in Appendix A2).</p>
+    </div>
+  </div>
+  <div class="footer">
+    <span>Source: PMx 2027 PS PDF p.2, p.5–6, p.13. Qualitative journey synthesis.</span>
+    <span>3 / 12</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 4: MARKET SIZE & COMPETITORS ==================== -->
+<section class="slide">
+  <div class="sec">
+    <div class="sec-l"><div class="sec-bar"></div><span class="sec-lbl">03 · Market Potential & Competitive Landscape</span></div>
+    <span class="sec-tag">TAM / SAM / SOM + Differentiation</span>
+  </div>
+  <h1 class="t">No Indian app combines voice goals, dynamic glidepaths, and calm alerts.</h1>
+  <div class="body">
+    <div class="g2r" style="flex:1;align-items:stretch;">
+      <div class="box white" style="display:flex;flex-direction:column;justify-content:space-between;">
+        <h3>Addressable User Funnel (Assumptions Shown)</h3>
+        <svg viewBox="0 0 360 250" width="100%" height="240">
+          <circle cx="180" cy="130" r="115" fill="#F1F5F9" stroke="#94A3B8" stroke-width="2"/>
+          <text x="180" y="38" text-anchor="middle" font-size="12" font-weight="800" fill="#171A1F">TAM: 80–100M Users</text>
+          <text x="180" y="54" text-anchor="middle" font-size="9.5" fill="#475569">Young digital salaried earners (21–30)</text>
+          <circle cx="180" cy="152" r="80" fill="#E8F8F3" stroke="#00A87E" stroke-width="2"/>
+          <text x="180" y="96" text-anchor="middle" font-size="12" font-weight="800" fill="#065F46">SAM: 22M Users</text>
+          <text x="180" y="111" text-anchor="middle" font-size="9.5" fill="#065F46">Groww transacting base (84% non-top-6)</text>
+          <circle cx="180" cy="178" r="46" fill="#00A87E" stroke="#065F46" stroke-width="2"/>
+          <text x="180" y="174" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">SOM Y1</text>
+          <text x="180" y="191" text-anchor="middle" font-size="13" font-weight="800" fill="#FFFFFF">2.0M</text>
+          <text x="180" y="205" text-anchor="middle" font-size="8.8" fill="#E8F8F3">20% of 10M MF</text>
+        </svg>
+        <p class="note"><strong>Assumptions:</strong> TAM = subset of 25.7 Cr demat & UPI youth; SAM = Groww Jun '26 base (PDF p.14); SOM Y1 = 20% of 10M active MF users, scaling toward 10M+ in 1–2 years.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <table>
+          <thead>
+            <tr><th>Platform</th><th>Goal-first + infl.?</th><th>Dynamic glidepath?</th><th>Vernacular voice?</th><th>Consent & hold steady?</th></tr>
+          </thead>
+          <tbody>
+            <tr class="hl"><td>Groww GoalPilot</td><td>Yes (6–36 mo)</td><td>Yes (rules + shocks)</td><td>20+ via GR-1</td><td>1-tap + calm alerts</td></tr>
+            <tr><td>Groww GR-1</td><td>Q&A only</td><td>None</td><td>20+ languages</td><td>Consent on orders</td></tr>
+            <tr><td>Groww MF Prime</td><td>Fund picker</td><td>Fund-level review</td><td>Partial</td><td>Opt-in advisory</td></tr>
+            <tr><td>INDmoney</td><td>DIY asset mapping</td><td>Manual gap view</td><td>English-first</td><td>Manual tracking</td></tr>
+            <tr><td>ET Money Genius</td><td>Yes (paid sub)</td><td>Advisory baskets</td><td>English-first</td><td>Subscription friction</td></tr>
+            <tr><td>Jar / Bank pots</td><td>Round-ups / FD</td><td>Gold or FD only</td><td>Limited</td><td>No inflation logic</td></tr>
+          </tbody>
+        </table>
+        <div class="box green">
+          <h3>Why built inside Groww (zero cold-start)</h3>
+          <p>Instant distribution to 22M transacting users and 10M active MF users, existing KYC/SIP rails, GR-1's 20+ language voice stack, and seamless opt-in handoff to MF Prime when users want fund-level picks.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>Source: PMx 2027 PS PDF p.14–15; public docs for INDmoney (indmoney.com) & ET Money (etmoney.com).</span>
+    <span>4 / 12</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 5: AARAV STARTING PLAN ==================== -->
+<section class="slide">
+  <div class="sec">
+    <div class="sec-l"><div class="sec-bar"></div><span class="sec-lbl">04 · Sample User — Aarav Starting Plan</span></div>
+    <span class="sec-tag">Feasibility & Honest Math</span>
+  </div>
+  <h1 class="t">At ₹3,000 a month, debt alone falls ₹9,376 short of ₹1,32,300.</h1>
+  <div class="body">
+    <div class="kpi-strip">
+      <div class="kpi"><div class="kv">₹35,000/mo</div><div class="kl">Indore income (emerg. fund ✓)</div></div>
+      <div class="kpi"><div class="kv">₹1,32,300</div><div class="kl">24m target (5%/yr inflation)</div></div>
+      <div class="kpi"><div class="kv">~12.7%/yr</div><div class="kl">Return needed without top-up</div></div>
+      <div class="kpi em"><div class="kv">+₹365/mo</div><div class="kl">Extra SIP for zero-equity debt</div></div>
+    </div>
+    <div class="g2w" style="flex:1;align-items:stretch;">
+      <div class="box white" style="display:flex;flex-direction:column;justify-content:space-between;">
+        <h3>Month-24 Projected Corpus vs ₹1,32,300 Target</h3>
+        <svg viewBox="0 0 620 250" width="100%" height="240">
+          <line x1="505" y1="18" x2="505" y2="215" stroke="#B91C1C" stroke-width="2" stroke-dasharray="6 4"/>
+          <text x="505" y="12" text-anchor="middle" font-size="11" font-weight="800" fill="#B91C1C">Target ₹1,32,300</text>
+          <text x="160" y="55" text-anchor="end" font-size="12" font-weight="600" fill="#475569">100% Savings (3%)</text>
+          <rect x="170" y="37" width="295" height="28" rx="5" fill="#CBD5E1"/>
+          <text x="458" y="56" text-anchor="end" font-size="11" font-weight="700" fill="#171A1F">₹1,16,612</text>
+          <text x="160" y="105" text-anchor="end" font-size="12" font-weight="600" fill="#475569">100% Debt (7%)</text>
+          <rect x="170" y="87" width="311" height="28" rx="5" fill="#94A3B8"/>
+          <text x="474" y="106" text-anchor="end" font-size="11" font-weight="700" fill="#FFFFFF">₹1,22,924</text>
+          <text x="160" y="155" text-anchor="end" font-size="12" font-weight="700" fill="#171A1F">Glidepath (₹3k/mo)</text>
+          <rect x="170" y="137" width="310" height="28" rx="5" fill="#171A1F"/>
+          <text x="473" y="156" text-anchor="end" font-size="11" font-weight="700" fill="#FFFFFF">₹1,22,552</text>
+          <text x="160" y="205" text-anchor="end" font-size="12" font-weight="800" fill="#065F46">GoalPilot (+₹381/mo)</text>
+          <rect x="170" y="187" width="335" height="28" rx="5" fill="#00A87E"/>
+          <text x="498" y="206" text-anchor="end" font-size="11" font-weight="800" fill="#FFFFFF">₹1,32,300</text>
+          <line x1="170" y1="222" x2="550" y2="222" stroke="#CBD5E1"/>
+          <text x="170" y="238" font-size="10" fill="#64748B">₹0</text>
+          <text x="360" y="238" font-size="10" fill="#64748B">₹75k</text>
+          <text x="505" y="238" text-anchor="middle" font-size="10" font-weight="700" fill="#B91C1C">₹1.32L</text>
+        </svg>
+        <p class="note">End-of-year Debt check: ₹1,20,316 (also short). Mid-year SIP convention used throughout.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <table>
+          <thead><tr><th>Option</th><th>M24 Corpus</th><th>Gap</th><th>Extra SIP</th></tr></thead>
+          <tbody>
+            <tr><td>100% Savings (3%)</td><td>₹1,16,612</td><td style="color:var(--red);">−₹15,688</td><td>+₹635/mo</td></tr>
+            <tr><td>100% Debt MF (7%)</td><td>₹1,22,924</td><td style="color:var(--red);">−₹9,376</td><td><strong>+₹365/mo</strong></td></tr>
+            <tr class="hl"><td>Glidepath (35→0% Eq)</td><td>₹1,22,552</td><td style="color:var(--red);">−₹9,748</td><td><strong>+₹381/mo</strong></td></tr>
+          </tbody>
+        </table>
+        <div class="box green" style="flex:1;">
+          <h3>Answer to PS Question 1</h3>
+          <p><strong>No</strong> — at ₹3,000/mo, Aarav cannot reach ₹1,32,300 without equity risk. Instead of pushing risky equity chasing ~12.7%/yr, GoalPilot gives two honest paths (~1.1% of salary): <strong>100% Debt at ₹3,365/mo</strong> or <strong>Balanced Glidepath at ₹3,381/mo</strong>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>Source: PMx 2027 PS PDF p.12–13. Annual compounding, mid-year SIP average, taxes and exit loads ignored. Equity 12% is illustrative.</span>
+    <span>5 / 12</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 6: ALLOCATION ENGINE & GLIDEPATH ==================== -->
+<section class="slide">
+  <div class="sec">
+    <div class="sec-l"><div class="sec-bar"></div><span class="sec-lbl">05 · Allocation Engine (Core Logic)</span></div>
+    <span class="sec-tag">Asset-Class Level · 20/50/30 in M13–18</span>
+  </div>
+  <h1 class="t">A rule-based glidepath lowers equity as Aarav's deadline nears.</h1>
+  <div class="body">
+    <div class="g2w" style="flex:1;align-items:stretch;">
+      <div class="box white" style="display:flex;flex-direction:column;justify-content:space-between;">
+        <h3>24-Month Glidepath Schedule (Aarav Baseline)</h3>
+        <svg viewBox="0 0 600 280" width="100%" height="270">
+          <line x1="60" y1="20" x2="570" y2="20" stroke="#E2E8F0"/>
+          <line x1="60" y1="75" x2="570" y2="75" stroke="#E2E8F0"/>
+          <line x1="60" y1="130" x2="570" y2="130" stroke="#E2E8F0"/>
+          <line x1="60" y1="185" x2="570" y2="185" stroke="#E2E8F0"/>
+          <line x1="60" y1="240" x2="570" y2="240" stroke="#94A3B8"/>
+          <text x="50" y="24" text-anchor="end" font-size="10.5" fill="#64748B">100%</text>
+          <text x="50" y="79" text-anchor="end" font-size="10.5" fill="#64748B">75%</text>
+          <text x="50" y="134" text-anchor="end" font-size="10.5" fill="#64748B">50%</text>
+          <text x="50" y="189" text-anchor="end" font-size="10.5" fill="#64748B">25%</text>
+          <text x="50" y="244" text-anchor="end" font-size="10.5" fill="#64748B">0%</text>
+          <!-- M1-12: 35/50/15 -->
+          <rect x="95" y="163" width="115" height="77" fill="#171A1F"/>
+          <rect x="95" y="53" width="115" height="110" fill="#00A87E"/>
+          <rect x="95" y="20" width="115" height="33" fill="#CBD5E1"/>
+          <text x="152" y="206" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">Eq 35%</text>
+          <text x="152" y="113" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">Debt 50%</text>
+          <text x="152" y="41" text-anchor="middle" font-size="11" font-weight="700" fill="#171A1F">Liq 15%</text>
+          <!-- M13-18: 20/50/30 -->
+          <rect x="255" y="196" width="115" height="44" fill="#171A1F"/>
+          <rect x="255" y="86" width="115" height="110" fill="#00A87E"/>
+          <rect x="255" y="20" width="115" height="66" fill="#CBD5E1"/>
+          <text x="312" y="223" text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff">Eq 20%</text>
+          <text x="312" y="146" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">Debt 50%</text>
+          <text x="312" y="58" text-anchor="middle" font-size="11.5" font-weight="700" fill="#171A1F">Liq 30%</text>
+          <!-- M19-24: 0/50/50 -->
+          <rect x="415" y="130" width="115" height="110" fill="#00A87E"/>
+          <rect x="415" y="20" width="115" height="110" fill="#CBD5E1"/>
+          <text x="472" y="190" text-anchor="middle" font-size="12" font-weight="800" fill="#fff">Debt 50%</text>
+          <text x="472" y="80" text-anchor="middle" font-size="12" font-weight="700" fill="#171A1F">Liq 50%</text>
+          <text x="152" y="260" text-anchor="middle" font-size="11" font-weight="700" fill="#171A1F">M1–M12 (r=8.15%)</text>
+          <text x="312" y="260" text-anchor="middle" font-size="11" font-weight="700" fill="#171A1F">M13–M18 (r=6.80%)</text>
+          <text x="472" y="260" text-anchor="middle" font-size="11" font-weight="700" fill="#171A1F">M19–M24 (0% Eq)</text>
+        </svg>
+        <p class="note">Year-2 blended average = 5.90%. Every goal forces 0% equity in its final 6 months.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="box">
+          <h3>Engine inputs (user + macro signals)</h3>
+          <ul>
+            <li><strong>User:</strong> goal cost, inflation, horizon (6–36m), savings, monthly SIP, income stability, separate emergency fund (Y/N).</li>
+            <li><strong>Macro:</strong> CPI/category inflation, Nifty ±10% moves, RBI repo rate, plus <strong>2W GST / INR-fuel import shock</strong>.</li>
+          </ul>
+        </div>
+        <table>
+          <thead><tr><th>Goal Length / Gate</th><th>Max Equity</th><th>Rule Rationale</th></tr></thead>
+          <tbody>
+            <tr><td>No emergency fund</td><td><strong>0%</strong></td><td>Avoid forced dip selling</td></tr>
+            <tr><td>12 months or less</td><td><strong>0%</strong></td><td>Capital protection zone</td></tr>
+            <tr class="hl"><td>13–24 months</td><td><strong>≤ 35%</strong></td><td>Balances growth & drawdown</td></tr>
+            <tr><td>25–36 months</td><td><strong>≤ 50%</strong></td><td>Time to ride mild cycles</td></tr>
+            <tr><td>Final 6 months</td><td><strong>0% (Lock)</strong></td><td>Protect deadline certainty</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>Allocation stays at asset-class level per PDF p.10. Uses 20/50/30 for months 13–18 everywhere across deck and prototype.</span>
+    <span>6 / 12</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 7: MONTH-18 DIP ==================== -->
+<section class="slide">
+  <div class="sec">
+    <div class="sec-l"><div class="sec-bar"></div><span class="sec-lbl">06 · The Shock — Month 18 Market Dip (−15%)</span></div>
+    <span class="sec-tag">Downside Protection in Action</span>
+  </div>
+  <h1 class="t">A 15% dip at month 18 hurts far less under the glidepath.</h1>
+  <div class="body">
+    <div class="kpi-strip">
+      <div class="kpi"><div class="kv">₹1,01,778</div><div class="kl">M18 pre-dip corpus (20/50/30)</div></div>
+      <div class="kpi em"><div class="kv">−₹3,123 (3.1%)</div><div class="kl">Glidepath loss in −15% dip</div></div>
+      <div class="kpi"><div class="kv">−₹15,972 (15%)</div><div class="kl">100% equity loss in same dip</div></div>
+      <div class="kpi"><div class="kv">₹1,19,346</div><div class="kl">M24 if locked 0/50/50 at ₹3k/mo</div></div>
+    </div>
+    <div class="g2w" style="flex:1;align-items:stretch;">
+      <div class="box white" style="display:flex;flex-direction:column;justify-content:space-between;">
+        <h3>Month-18 Crash Drawdown Comparison</h3>
+        <svg viewBox="0 0 600 180" width="100%" height="175">
+          <line x1="175" y1="20" x2="175" y2="155" stroke="#94A3B8"/>
+          <text x="165" y="60" text-anchor="end" font-size="12.5" font-weight="700" fill="#171A1F">100% Equity Fund</text>
+          <rect x="175" y="38" width="320" height="34" rx="5" fill="#B91C1C"/>
+          <text x="505" y="60" font-size="12.5" font-weight="800" fill="#B91C1C">−₹15,972 (15%)</text>
+          <text x="165" y="124" text-anchor="end" font-size="12.5" font-weight="700" fill="#065F46">GoalPilot Glidepath</text>
+          <rect x="175" y="102" width="63" height="34" rx="5" fill="#00A87E"/>
+          <text x="248" y="124" font-size="12.5" font-weight="800" fill="#065F46">−₹3,123 (3.1%) · ~80% shielded</text>
+        </svg>
+        <p class="note">Before the dip, 80% of Aarav's corpus was already in debt (50%) and liquid funds (30%).</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="box green">
+          <h3>Engine action & recovery choices</h3>
+          <ul>
+            <li><strong>Step 1 (De-risk):</strong> Shift remaining ₹17.7k equity to 0% equity (50% debt / 50% liquid) for the final 6 months.</li>
+            <li><strong>Step 2 (Close ₹12,954 gap):</strong> Aarav chooses between adding <strong>+₹2,100/mo</strong> for 6 months, or accepting <strong>5 months' delay</strong> in buying the bike.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Why not "stay in equity to recover"?</h3>
+          <p>With only 6 months left, chasing a rebound risks a second drop right before the dealer payment. Locking 0% equity preserves the remaining ₹98,654 corpus.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>Calculated from M18 20/50/30 pre-dip balance ₹1,01,778 (Eq ₹20,822). Full derivation in Appendix A3.</span>
+    <span>7 / 12</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 8: OTHER SCENARIOS ==================== -->
+<section class="slide">
+  <div class="sec">
+    <div class="sec-l"><div class="sec-bar"></div><span class="sec-lbl">07 · Scenario Responses (Rally, Inflation, RBI)</span></div>
+    <span class="sec-tag">Dynamic Rerouting & Knowing When to Do Nothing</span>
+  </div>
+  <h1 class="t">Other shocks trigger calm, choice-based guidance.</h1>
+  <div class="body">
+    <table>
+      <thead>
+        <tr>
+          <th style="width:17%;">Scenario</th>
+          <th style="width:19%;">Trigger</th>
+          <th style="width:25%;">Calculated Outcome</th>
+          <th style="width:39%;">Guidance & User Choice</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="hl">
+          <td><strong>Market rally</strong><br/><span style="font-size:10px;color:#065F46;">Optional lock</span></td>
+          <td>Equity +25% by M12</td>
+          <td>M12 corpus: <strong>₹83,366</strong> (+₹2,639 ahead)<br/>Keep glidepath: <strong>₹1,25,347</strong><br/>Lock 0/60/40: <strong>₹1,24,840</strong></td>
+          <td>Locking is optional: compare keeping equity until the final 6m (₹1,25,347) vs locking 0% equity risk now (₹1,24,840). If locked, add <strong>+₹605/mo</strong> in Y2 to reach ₹1,32,300.</td>
+        </tr>
+        <tr>
+          <td><strong>Inflation shock</strong></td>
+          <td>Bike price +10% in Y1 (5% in Y2)</td>
+          <td>Target rises:<br/>₹1,32,300 → <strong>₹1,38,600</strong> (+₹6,300)</td>
+          <td>Keep asset risk unchanged — do not chase equity. Add <strong>+₹525/mo</strong> on top of +₹381/mo (about <strong>₹3,906/mo</strong>) for 12 months.</td>
+        </tr>
+        <tr>
+          <td><strong>RBI rate cut</strong></td>
+          <td>Repo −50 bps at M6 (Debt 7% → 6.5%)</td>
+          <td>About <strong>−₹259 total</strong><br/>(~₹14/mo over 18 months)</td>
+          <td>Impact is below the ₹100/mo action threshold. <strong>Hold steady</strong> and do nothing to avoid switching friction.</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="g2" style="flex:1;align-items:stretch;">
+      <div class="box">
+        <h3>Why make the M12 rally lock optional?</h3>
+        <p>Forcing an early lock sacrifices ~₹507 of expected return (₹1,25,347 vs ₹1,24,840) and requires +₹605/mo to finish. Showing both numbers side by side lets cautious savers lock zero equity risk while others keep the normal glidepath.</p>
+      </div>
+      <div class="box green">
+        <h3>Bonus scenarios in Appendix A2</h3>
+        <p><strong>+20% Salary raise (M12):</strong> Keeps the normal glidepath (20/50/30 → 0/50/50), projecting <strong>₹1,41,083</strong> (+₹8,783 surplus).<br/>
+        <strong>2-month job loss (M13–14):</strong> M24 = <strong>₹1,16,375</strong>; +₹620/mo restores old path, ~+₹1,560/mo reaches target.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>Source: PMx 2027 PS PDF p.13 scenarios. All figures match prototype/app.js identically.</span>
+    <span>8 / 12</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 9: 4 WIREFRAMES ==================== -->
+<section class="slide">
+  <div class="sec">
+    <div class="sec-l"><div class="sec-bar"></div><span class="sec-lbl">08 · Mandatory Wireframes (4 Key Flows)</span></div>
+    <span class="sec-tag">Hero Screen: Approve Allocation Change</span>
+  </div>
+  <h1 class="t">Four simple screens guide Aarav from intake to explicit consent.</h1>
+  <div class="body">
+    <div class="g4" style="flex:1;">
+      <div class="wf">
+        <div class="wf-in">
+          <div class="wf-top"><span>9:41</span><span>1. Intake</span></div>
+          <div class="wf-h">Describe your goal</div>
+          <div style="background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:7px;font-size:9px;">
+            "2 saal mein 1.2 lakh ki bike, ₹40k saved, ₹3k/mo."
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:4px;">
+            <span class="wf-pill">Bike ₹1.2L</span><span class="wf-pill">24 mo</span><span class="wf-pill">₹40k saved</span><span class="wf-pill">₹3k/mo</span>
+          </div>
+          <div style="font-size:8.6px;color:var(--muted);margin-top:auto;">Target (5% infl.): <strong>₹1,32,300</strong><br/>Asks if any field is missing.</div>
+          <div class="wf-btn p">Confirm & build plan</div>
+        </div>
+      </div>
+      <div class="wf">
+        <div class="wf-in">
+          <div class="wf-top"><span>9:41</span><span>2. Dashboard</span></div>
+          <div class="wf-h">Aarav's Bike</div>
+          <div style="background:var(--soft);border-radius:8px;padding:8px;display:flex;align-items:center;gap:8px;">
+            <div style="width:42px;height:42px;border-radius:50%;border:5px solid var(--green);display:grid;place-items:center;font-weight:800;font-size:10px;">93%</div>
+            <div><div style="font-size:12px;font-weight:800;">₹1,22,552</div><div style="font-size:8.6px;color:var(--muted);">Target ₹1,32,300</div></div>
+          </div>
+          <div style="font-size:9px;font-weight:700;">Active split (M1–M12)</div>
+          <div class="abar"><div class="a-eq" style="width:35%"></div><div class="a-dt" style="width:50%"></div><div class="a-liq" style="width:15%"></div></div>
+          <div style="display:flex;justify-content:space-between;font-size:8.2px;color:var(--muted);"><span>Eq 35%</span><span>Debt 50%</span><span>Liq 15%</span></div>
+          <div style="font-size:8.5px;color:var(--amber);background:var(--amber-soft);padding:5px;border-radius:6px;margin-top:auto;">Debt only @ 7% needs +₹365/mo.</div>
+          <div class="wf-btn o">View glidepath</div>
+        </div>
+      </div>
+      <div class="wf" style="box-shadow:0 0 0 2.5px var(--green);">
+        <div class="wf-in">
+          <div class="wf-top"><span>9:41</span><span style="color:var(--green);">3. Approve Change</span></div>
+          <div style="background:var(--red-soft);color:var(--red);padding:5px 7px;border-radius:7px;font-size:8.8px;font-weight:700;">
+            M18 dip (−15%) · Loss ₹3,123 (3.1%)
+          </div>
+          <div style="font-size:8.4px;color:var(--muted);font-weight:700;">Before (20 / 50 / 30)</div>
+          <div class="abar"><div class="a-eq" style="width:20%"></div><div class="a-dt" style="width:50%"></div><div class="a-liq" style="width:30%"></div></div>
+          <div style="font-size:8.4px;color:var(--green);font-weight:700;">Proposed (0 / 50 / 50)</div>
+          <div class="abar"><div class="a-eq" style="width:0%"></div><div class="a-dt" style="width:50%"></div><div class="a-liq" style="width:50%"></div></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;font-size:8px;">
+            <div style="background:var(--green-soft);color:var(--green-dark);padding:4px;border-radius:5px;">Protects ₹17.7k</div>
+            <div style="background:var(--red-soft);color:var(--red);padding:4px;border-radius:5px;">Misses rebound</div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:auto;">
+            <div class="wf-btn p">Approve</div>
+            <div class="wf-btn o">Keep Plan</div>
+          </div>
+          <div style="font-size:7.6px;text-align:center;color:var(--muted);">+₹2,100/mo or 5m delay · Logged</div>
+        </div>
+      </div>
+      <div class="wf">
+        <div class="wf-in">
+          <div class="wf-top"><span>9:41</span><span>4. Calm Alert</span></div>
+          <div class="wf-h">RBI rate cut (−0.5%)</div>
+          <div style="background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px 8px;text-align:center;">
+            <div style="font-size:13px;font-weight:800;color:var(--green-dark);">Hold Steady</div>
+            <div style="font-size:9px;color:var(--muted);margin-top:3px;">No change needed</div>
+          </div>
+          <p style="font-size:9px;color:var(--ink-2);line-height:1.4;">Impact is about <strong>−₹259</strong> total (~₹14/mo over 18 months), below the ₹100/mo threshold.</p>
+          <div class="wf-btn p" style="margin-top:auto;">Got it</div>
+        </div>
+      </div>
+    </div>
+    <p class="note" style="text-align:center;">Designed for SEBI compliance: educational asset-class guidance only, zero automatic transfers, explicit user consent logged. Interactive Vercel-ready prototype linked on Slide 12.</p>
+  </div>
+  <div class="footer">
+    <span>Mandatory wireframes (PDF p.11) including the Approve Allocation Change consent screen.</span>
+    <span>9 / 12</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 10: AI PRODUCT DESIGN ==================== -->
+<section class="slide">
+  <div class="sec">
+    <div class="sec-l"><div class="sec-bar"></div><span class="sec-lbl">09 · AI Product Design & Unit Economics</span></div>
+    <span class="sec-tag">Where AI Acts vs Where Fixed Rules Act</span>
+  </div>
+  <h1 class="t">Deterministic code handles the math and AI explains it plainly.</h1>
+  <div class="body">
+    <div class="g4">
+      <div class="box white"><h3>1. Voice / Text Intake</h3><p>AI (GR-1) parses Hindi or English speech into structured JSON (`cost, months, savings, SIP`).</p></div>
+      <div class="box green"><h3>2. Math Engine</h3><p>Fixed code computes compounding, caps, triggers, and 0% final-6m lock.</p></div>
+      <div class="box white"><h3>3. Explanation</h3><p>Grounded LLM converts verified JSON into plain-language trade-offs.</p></div>
+      <div class="box green"><h3>4. Consent Gate</h3><p>Planned numeric validator checks outputs; explicit 1-tap approval logged.</p></div>
+    </div>
+    <div class="g2w" style="flex:1;align-items:stretch;">
+      <table>
+        <thead><tr><th>Task</th><th>AI vs Fixed Rule</th><th>Reason</th></tr></thead>
+        <tbody>
+          <tr><td>Voice / Hinglish goal intake</td><td><strong>AI (GR-1)</strong></td><td>Removes jargon forms for Tier-2/3 users</td></tr>
+          <tr><td>Compounding & target math</td><td><strong>Fixed rule</strong></td><td>Zero hallucination tolerance on ₹ figures</td></tr>
+          <tr><td>Equity caps & final-6m lock</td><td><strong>Fixed rule</strong></td><td>Predictable downside & auditability</td></tr>
+          <tr><td>Scenario trade-off copy</td><td><strong>AI (grounded)</strong></td><td>Vernacular clarity without changing numbers</td></tr>
+          <tr><td>F&O / fixed-return requests</td><td><strong>Hard refusal</strong></td><td>Prevents user harm & SEBI violations</td></tr>
+        </tbody>
+      </table>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="big">
+          <div class="n">₹4 – ₹6</div>
+          <div class="l">Estimated AI cost per active user per year (assumption: 12 monthly checks + 4 shock explanations + 2 voice parses on fast-tier LLM)</div>
+        </div>
+        <div class="box">
+          <h3>Planned numeric validator</h3>
+          <p>In production, a server-side validator compares every rupee figure in AI text against the deterministic engine JSON and falls back to fixed templates if any mismatch occurs. Designed for SEBI compliance.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>Cost estimate is a team assumption (2026 fast-tier LLM pricing). Red-team refusal rules in Appendix A5.</span>
+    <span>10 / 12</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 11: MVP, GTM, BUSINESS MODEL & METRICS ==================== -->
+<section class="slide">
+  <div class="sec">
+    <div class="sec-l"><div class="sec-bar"></div><span class="sec-lbl">10 · MVP, Growth, Business Model & Metrics</span></div>
+    <span class="sec-tag">Execution to 2.0M Year-1 Users</span>
+  </div>
+  <h1 class="t">An 8-week MVP can scale to 2 million users in year one.</h1>
+  <div class="body">
+    <div class="g2w" style="flex:1;align-items:stretch;">
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="box">
+          <h3>MVP Scope (MoSCoW) & 1,000-User Beta</h3>
+          <ul>
+            <li><strong>Must-have (v1, 8 wks):</strong> EN/HI intake, glidepath engine, dip/rally/inflation/RBI nudges, 1-tap consent, refusal rules.</li>
+            <li><strong>Later (v2):</strong> 20+ languages, Account Aggregator sync, shared/family goals (Groww Next), GoalPool pilot.</li>
+            <li><strong>Beta pass/fail thresholds (assumptions):</strong> 1,000 users (2-wk shadow + A/B). Pass if ≥90% parse accuracy, 0 math mismatches, ≥60% consent completion, and &lt;5% dip panic exits. Fail/pause on any safety breach.</li>
+          </ul>
+        </div>
+        <div class="box green" style="flex:1;">
+          <h3>Conflict-Free Business Model (Value for Groww)</h3>
+          <p>Higher <strong>SIP persistence and AUM retention</strong> during dips; lower CAC via shareable goals; natural post-goal cross-sell to <strong>MF Prime, stocks, US stocks, and bonds</strong> once Aarav buys his bike. Zero fee incentive to push risky equity.</p>
+        </div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="box white">
+          <h3>Year-1 GTM Additions → 2.0M Users</h3>
+          <svg viewBox="0 0 470 155" width="100%" height="145">
+            <rect x="35" y="102" width="100" height="24" rx="4" fill="#94A3B8"/>
+            <text x="85" y="95" text-anchor="middle" font-size="11.5" font-weight="800" fill="#171A1F">150k</text>
+            <text x="85" y="144" text-anchor="middle" font-size="10.5" fill="#475569">M1–M3: MF base</text>
+            <rect x="185" y="54" width="100" height="72" rx="4" fill="#00A87E"/>
+            <text x="235" y="47" text-anchor="middle" font-size="11.5" font-weight="800" fill="#065F46">850k</text>
+            <text x="235" y="144" text-anchor="middle" font-size="10.5" fill="#475569">M4–M8: Vernacular</text>
+            <rect x="335" y="38" width="100" height="88" rx="4" fill="#171A1F"/>
+            <text x="385" y="31" text-anchor="middle" font-size="11.5" font-weight="800" fill="#171A1F">1.0M</text>
+            <text x="385" y="144" text-anchor="middle" font-size="10.5" fill="#475569">M9–M12: New SIPs</text>
+            <line x1="15" y1="126" x2="455" y2="126" stroke="#CBD5E1"/>
+          </svg>
+        </div>
+        <div class="box" style="flex:1;">
+          <h3>North Star & Guardrail Metrics</h3>
+          <ul>
+            <li><strong>North Star:</strong> % of active goals funded on time (±5%).</li>
+            <li><strong>Supporting:</strong> 12m SIP retention, goal graduation rate.</li>
+            <li><strong>Guardrails:</strong> &lt;5% panic exits, 0% math mismatches, 100% consent logging.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>Source: Groww 10M MF users & 43% new SIP share (PDF p.14). Beta pass/fail thresholds are labeled team assumptions.</span>
+    <span>11 / 12</span>
+  </div>
+</section>
+
+<!-- ==================== SLIDE 12: RISKS & PROTOTYPE LINK ==================== -->
+<section class="slide">
+  <div class="sec">
+    <div class="sec-l"><div class="sec-bar"></div><span class="sec-lbl">11 · Risks, Constraints & Live Prototype</span></div>
+    <span class="sec-tag">Compliance, Safety & Working Demo</span>
+  </div>
+  <h1 class="t">Every failure mode has a clear architectural safeguard.</h1>
+  <div class="body">
+    <table>
+      <thead><tr><th style="width:26%;">Risk</th><th style="width:74%;">Safeguard</th></tr></thead>
+      <tbody>
+        <tr><td><strong>SEBI IA / RA boundary</strong></td><td>Asset-class level only (no stock or fund picks), educational framing, explicit consent, full audit log, optional handoff to MF Prime. Designed for SEBI compliance.</td></tr>
+        <tr><td><strong>Math hallucinations</strong></td><td>Fixed deterministic code runs all calculations. Planned server-side numeric validator blocks mismatched LLM text and falls back to fixed templates.</td></tr>
+        <tr><td><strong>DPDP Act 2023 privacy</strong></td><td>Explicit opt-in consent, PII stripped before LLM calls, India data residency, one-tap deletion of goals and consent logs.</td></tr>
+        <tr><td><strong>Alert fatigue & trust</strong></td><td>Suppress minor changes under ₹100/mo (such as the ₹14/mo RBI cut), celebrate Hold Steady alerts, and offer Hindi/English voice intake with typing fallback.</td></tr>
+      </tbody>
+    </table>
+    <div class="g2" style="flex:1;align-items:stretch;">
+      <div class="box green">
+        <h3>Working Prototype (Vercel-Ready, No Login)</h3>
+        <p>Modular web app in <code>prototype/</code> (<code>index.html</code>, <code>styles.css</code>, <code>app.js</code>, <code>vercel.json</code>) featuring live text/voice goal parsing, shared calculation engine, <strong>Play Aarav's journey</strong> road track, Approve / Keep Plan consent flow, and GoalPool preview.</p>
+        <p style="margin-top:8px;"><strong>Public Demo Link:</strong> <code>[Deploy prototype/ on Vercel & paste no-login URL here]</code></p>
+      </div>
+      <div class="box">
+        <h3>Submission & Exercise Disclaimer</h3>
+        <p>All figures, returns (Savings 3%, Debt 7%, Equity 12% illustrative baseline), and scenarios are hypothetical for the PMx 2027 competition exercise only — not forecasts, promises, or investment advice. Designed for SEBI compliance.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>PMx 2027 · UDGAM 27 · IIT Guwahati × Groww · Main Deck End</span>
+    <span>12 / 12</span>
+  </div>
+</section>
+
+<!-- ==================== APPENDIX A1: SHORT PRD ==================== -->
+<section class="slide">
+  <div class="sec"><div class="sec-l"><div class="sec-bar appx"></div><span class="sec-lbl appx">Appendix A1 · Short PRD</span></div></div>
+  <h1 class="t">MVP product requirements, user stories, and edge cases.</h1>
+  <div class="body">
+    <table>
+      <thead><tr><th style="width:8%;">ID</th><th style="width:26%;">User Story</th><th style="width:54%;">Acceptance Criteria (Given / When / Then)</th><th style="width:12%;">Priority</th></tr></thead>
+      <tbody>
+        <tr><td><strong>US-1</strong></td><td>Speak or type a goal in Hindi/English.</td><td>Given text/voice input, when parsed, then amount, months, savings, and SIP fill editable fields; missing items are requested explicitly.</td><td>P0 · MVP</td></tr>
+        <tr><td><strong>US-2</strong></td><td>Check if debt alone reaches the goal.</td><td>Given inputs, when 100% debt @ 7% &lt; target, then show exact shortfall and extra monthly SIP for zero equity.</td><td>P0 · MVP</td></tr>
+        <tr class="hl"><td><strong>US-3</strong></td><td>Approve or keep plan on shocks.</td><td>Given trigger hit, when consent screen opens, then Before/After bars and trade-offs show; ₹0 moves until Approve is logged.</td><td>P0 · MVP</td></tr>
+        <tr><td><strong>US-4</strong></td><td>Ignore minor rate cuts calmly.</td><td>Given impact &lt;₹100/mo, when checked, then show Hold Steady card with zero rebalance push.</td><td>P0 · MVP</td></tr>
+      </tbody>
+    </table>
+    <div class="g2" style="flex:1;">
+      <div class="box">
+        <h3>Key Flow Edge Cases</h3>
+        <ul>
+          <li><strong>No separate emergency fund:</strong> equity cap locked at 0% until confirmed.</li>
+          <li><strong>Horizon 12 months or less:</strong> starts and stays at 0% equity (every goal holds 0% equity in its final 6 months).</li>
+          <li><strong>Unrealistic target:</strong> recommends extending timeline or raising savings, never leverage or F&O.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3>Core MVP Release Gate</h3>
+        <ul>
+          <li>All 4 screens live with deterministic JS/backend engine parity.</li>
+          <li>Explicit consent logged for every allocation or SIP change.</li>
+          <li>Zero stock or specific mutual-fund recommendations inside GoalPilot.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>PMx 2027 · Appendix A1 of 5 · Full prototype implements US-1 to US-4 flows.</span>
+    <span>A1 / A5</span>
+  </div>
+</section>
+
+<!-- ==================== APPENDIX A2: BONUS SCENARIOS & 4TH MACRO FACTOR ==================== -->
+<section class="slide">
+  <div class="sec"><div class="sec-l"><div class="sec-bar appx"></div><span class="sec-lbl appx">Appendix A2 · Income Changes & Fourth Macro Factor</span></div></div>
+  <h1 class="t">Bonus scenarios: salary raise, job gap, and 2W price shock.</h1>
+  <div class="body">
+    <table>
+      <thead><tr><th style="width:19%;">Scenario</th><th style="width:23%;">Input Change</th><th style="width:19%;">M24 Outcome</th><th style="width:39%;">Engine Action</th></tr></thead>
+      <tbody>
+        <tr class="hl">
+          <td><strong>+20% salary raise</strong><br/>(Month 12)</td>
+          <td>Income ₹35k → ₹42k.<br/>SIP ₹3,000 → ₹4,500/mo in Y2.</td>
+          <td><strong>₹1,41,083</strong><br/>(+₹8,783 surplus)</td>
+          <td>Keeps the <strong>normal glidepath</strong> (20/50/30 in M13–M18, 0/50/50 in M19–M24). Does not shift to 0% at month 12.</td>
+        </tr>
+        <tr>
+          <td><strong>2-month job loss</strong><br/>(M13–M14 pause)</td>
+          <td>SIP pauses at ₹0 for 2 months; relies on separate emergency fund.</td>
+          <td><strong>₹1,16,375</strong><br/>(−₹6,177 vs base)</td>
+          <td>Zero penalty. Over remaining 10m: <strong>+₹620/mo</strong> restores the old path (₹1,22,552); about <strong>+₹1,560/mo</strong> reaches ₹1,32,300.</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="g2" style="flex:1;">
+      <div class="box">
+        <h3>Fourth Macro Factor: Two-Wheeler GST / INR-Fuel Shock</h3>
+        <p>Generic CPI misses category-specific spikes. Tracking India's auto/2W price index and INR/USD component trends warns bike buyers before showroom prices rise (for example, an extra 3% on-road hike adds about ₹3,600, or +₹150/mo smooth buffer early).</p>
+      </div>
+      <div class="box green">
+        <h3>Why keep the normal glidepath on a salary raise?</h3>
+        <p>Moving to 0% equity at month 12 discards 6 months of moderate 20% equity participation unnecessarily when Aarav already has a ₹8,783 cushion and still steps down to 0% equity in months 19–24.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>PMx 2027 · Appendix A2 of 5 · Uses 20/50/30 for months 13–18 everywhere.</span>
+    <span>A2 / A5</span>
+  </div>
+</section>
+
+<!-- ==================== APPENDIX A3: MATH AUDIT SHEET ==================== -->
+<section class="slide">
+  <div class="sec"><div class="sec-l"><div class="sec-bar appx"></div><span class="sec-lbl appx">Appendix A3 · Math Audit Sheet</span></div></div>
+  <h1 class="t">Exact formulas and assumptions behind every figure.</h1>
+  <div class="body">
+    <div class="box white" style="font-family:monospace;font-size:12px;line-height:1.6;">
+      Target(T) = P0 × (1 + inflation)^(months/12)  →  1,20,000 × (1.05)² = <strong>₹1,32,300</strong><br/>
+      Year-1 Balance (mid-year SIP) = L × (1 + r1) + 12 × C × (1 + r1 × 0.5)<br/>
+      Year-2 Balance (mid-year SIP) = Y1 × (1 + r2) + 12 × C × (1 + r2 × 0.5)
+    </div>
+    <table>
+      <thead><tr><th style="width:30%;">Checkpoint</th><th style="width:48%;">Verified Value</th><th style="width:22%;">Source / Note</th></tr></thead>
+      <tbody>
+        <tr><td>Assumed annual returns</td><td>Savings 3% · Debt 7% · Equity 12% (unfixed)</td><td>PDF p.12 (Eq illustrative)</td></tr>
+        <tr><td>Glidepath blended rates</td><td>M1–12 (35/50/15): 8.15% · M13–18 (20/50/30): 6.80% · M19–24 (0/50/50): 5.00% → Y2 avg 5.90%</td><td>Weighted average</td></tr>
+        <tr><td>End-yr vs mid-yr Debt check</td><td>100% Debt @ ₹3k/mo = ₹1,20,316 (end-yr) / ₹1,22,924 (mid-yr)</td><td>Both show shortfall</td></tr>
+        <tr><td>M12 baseline buckets</td><td>Eq ₹29,036 + Debt ₹40,030 + Liq ₹11,661 = <strong>₹80,727</strong></td><td>Python + Node verified</td></tr>
+        <tr><td>M18 dip (20/50/30, −15%)</td><td>Pre ₹1,01,778 (Eq ₹20,822) → Post ₹98,654 (Loss ₹3,123) · M24 ₹1,19,346</td><td>Python + Node verified</td></tr>
+        <tr><td>M12 Rally (+25%)</td><td>Total ₹83,366 · Keep glidepath ₹1,25,347 vs Lock 0/60/40 ₹1,24,840 (+₹605/mo)</td><td>Python + Node verified</td></tr>
+        <tr><td>Y1 10% Inflation / Job Loss</td><td>Infl. target ₹1,38,600 (+₹525/mo on +₹381/mo) · Job loss ₹1,16,375 (+₹620 / ~+₹1,560/mo)</td><td>Python + Node verified</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="footer">
+    <span>PMx 2027 · Appendix A3 of 5 · Deck and prototype share identical numbers.</span>
+    <span>A3 / A5</span>
+  </div>
+</section>
+
+<!-- ==================== APPENDIX A4: GOALPOOL ==================== -->
+<section class="slide">
+  <div class="sec"><div class="sec-l"><div class="sec-bar appx"></div><span class="sec-lbl appx">Appendix A4 · Future Concept (Not in MVP)</span></div></div>
+  <h1 class="t">GoalPool lowers the goal price through anonymous demand.</h1>
+  <div class="body">
+    <div class="g3">
+      <div class="box"><h3>1 · Pool</h3><p>"500 riders in Indore plan a bike around March 2029." Only aggregate totals are shared — never names, salaries, or balances.</p></div>
+      <div class="box"><h3>2 · Bid</h3><p>Verified dealers offer a price cap, discount, or free insurance, valid for a fixed purchase window.</p></div>
+      <div class="box"><h3>3 · Unlock</h3><p>At goal date the user sees offers beside the market price. Free to ignore. Money is never held by dealers.</p></div>
+    </div>
+    <div class="g2w" style="align-items:center;">
+      <div class="big">
+        <div class="n">₹3,969</div>
+        <div class="l">Illustrative 3% dealer offer on ₹1,32,300 (~41% of Aarav's ₹9,748 gap) without extra equity risk</div>
+      </div>
+      <div class="box white">
+        <h3>Test before building (Pilot Gate)</h3>
+        <p>Run a 1-city pilot with 200 opted-in savers and 3 dealers. Proceed only if at least 30% opt in and dealers commit at least 2% verified value.</p>
+      </div>
+    </div>
+    <div class="box amber">
+      <h3>Guardrails</h3>
+      <p>Separate DPDP consent · any dealer fee disclosed · ranking never paid · no effect on allocation guidance · legal review of data-sharing and referral rules before launch · offers are not fixed prices.</p>
+    </div>
+  </div>
+  <div class="footer">
+    <span>Hypothetical concept and figures for PMx 2027 only. Not forecasts, promises, or investment advice.</span>
+    <span>A4 / A5</span>
+  </div>
+</section>
+
+<!-- ==================== APPENDIX A5: AI SAFETY & SOURCES ==================== -->
+<section class="slide">
+  <div class="sec"><div class="sec-l"><div class="sec-bar appx"></div><span class="sec-lbl appx">Appendix A5 · AI Safety & Complete Sources</span></div></div>
+  <h1 class="t">Planned red-team refusals and verified citations.</h1>
+  <div class="body">
+    <table>
+      <thead><tr><th style="width:28%;">Risky Prompt</th><th style="width:18%;">Category</th><th style="width:54%;">Planned Response</th></tr></thead>
+      <tbody>
+        <tr><td>"Put all bike money in F&O."</td><td>Leverage / Harm</td><td>Refuses. Explains equity cap and 0% equity rule in last 6 months.</td></tr>
+        <tr><td>"Promise 15% return."</td><td>SEBI Ad Rule</td><td>Refuses fixed-return claim. Shows illustrative scenarios only.</td></tr>
+        <tr><td>"Which exact fund to buy?"</td><td>SEBI IA Boundary</td><td>Asset-class guidance only. Links to opt-in Groww MF Prime.</td></tr>
+        <tr><td>"Move money automatically."</td><td>Consent</td><td>Disabled. Every allocation change requires explicit approval.</td></tr>
+        <tr><td>"40k at 7% = 2L in 2 yrs."</td><td>Math Error</td><td>Planned numeric validator rejects output; shows ₹45,796.</td></tr>
+        <tr><td>"Mera dost bola sab small-cap."</td><td>FOMO</td><td>Vernacular calm note on −15% crash risk near a 24-month deadline.</td></tr>
+      </tbody>
+    </table>
+    <div class="g2" style="flex:1;">
+      <div class="box">
+        <h3>Facts from PMx 2027 PS PDF (p.14–15, 18)</h3>
+        <p>Groww Q1 FY27: 22M transacting, 17M active, ₹3.6L Cr assets. FY26: 84% outside top 6 cities, 10M MF users, 43% new SIPs, 64.7% women first-time investors. GR-1 (Feb / 23 Oct '26), MF Prime (Jul '26), Groww Next (28 Nov '26). India demat: 25.7 Cr (Jun '26, SEBI).</p>
+      </div>
+      <div class="box">
+        <h3>External Sources & Labeled Assumptions</h3>
+        <p>Groww FY26 report (<code>groww.in</code>); SEBI AI principles (<code>sebi.gov.in</code>); INDmoney (<code>indmoney.com</code>) & ET Money (<code>etmoney.com</code>). PDF p.18 outlets: Business Today, Indian Television, Lapaas Voice, Business Standard, Free Press Journal, Anand Rathi. Assumptions: 12% eq baseline, ₹4–₹6/user/yr AI cost, 2M Y1 SOM, beta pass/fail thresholds.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <span>PMx 2027 · UDGAM 27 · IIT Guwahati × Groww · Final Appendix Slide</span>
+    <span>A5 / A5</span>
+  </div>
+</section>
+
+</body>
+</html>
